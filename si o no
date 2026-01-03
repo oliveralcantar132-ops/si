@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Te casas conmigo?</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #fce4ec; /* Un color rosa suave */
+            font-family: 'Comic Sans MS', cursive, sans-serif; /* Fuente divertida */
+            color: #d81b60;
+            overflow: hidden; /* Importante para que los botones no salgan de la pantalla */
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 40px;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .buttons-container {
+            position: relative; /* Para que los botones se posicionen dentro de este contenedor */
+            width: 80%; /* Ancho del área donde se moverá el botón */
+            max-width: 600px;
+            height: 200px; /* Altura del área de movimiento */
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 20px 40px;
+            font-size: 1.8rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s, box-shadow 0.2s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            position: absolute; /* Para poder moverlos libremente */
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            white-space: nowrap; /* Evita que el texto se rompa */
+        }
+
+        button:hover {
+            transform: translate(-50%, -50%) scale(1.05);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        #si-btn {
+            background-color: #66bb6a; /* Verde para el SÍ */
+            color: white;
+            left: 30%; /* Posición inicial del SÍ */
+        }
+
+        #si-btn:hover {
+            background-color: #81c784;
+        }
+
+        #no-btn {
+            background-color: #ef5350; /* Rojo para el NO */
+            color: white;
+            left: 70%; /* Posición inicial del NO */
+            transition: all 0.3s ease-out; /* Suaviza el movimiento */
+        }
+
+        #no-btn:hover {
+            background-color: #e57373;
+        }
+
+        /* Estilo para el mensaje de aceptación */
+        #mensaje-aceptacion {
+            display: none; /* Oculto al inicio */
+            font-size: 4rem;
+            color: #4CAF50;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.2);
+            margin-top: 50px;
+            animation: fadeInScale 1s forwards;
+            white-space: nowrap;
+        }
+
+        @keyframes fadeInScale {
+            0% { opacity: 0; transform: scale(0.5); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* Estilo para el corazón gigante */
+        #corazon-final {
+            display: none; /* Oculto al inicio */
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            font-size: 20rem; /* Corazón grande */
+            color: #e91e63;
+            animation: growHeart 1.5s forwards;
+            pointer-events: none; /* Para que no interfiera con otros elementos */
+            opacity: 0;
+            z-index: 100;
+        }
+
+        @keyframes growHeart {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(1.5); opacity: 0; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1>¿Te quieres casar conmigo?</h1>
+    
+    <div class="buttons-container">
+        <button id="si-btn" onclick="mostrarAceptacion()">Sí</button>
+        <button id="no-btn" onmouseover="moverBotonNo()">No</button>
+    </div>
+
+    <div id="mensaje-aceptacion">
+        ¡Sabía que dirías que sí! ❤️
+    </div>
+
+    <div id="corazon-final">
+        ❤️
+    </div>
+
+    <script>
+        function moverBotonNo() {
+            const noBtn = document.getElementById('no-btn');
+            const container = document.querySelector('.buttons-container');
+            
+            // Obtener dimensiones del botón y del contenedor
+            const containerRect = container.getBoundingClientRect();
+            const btnRect = noBtn.getBoundingClientRect();
+
+            // Calcular nuevas posiciones aleatorias dentro del contenedor
+            // Asegurarse de que el botón no se salga del contenedor
+            const newX = Math.random() * (containerRect.width - btnRect.width);
+            const newY = Math.random() * (containerRect.height - btnRect.height);
+
+            // Ajustar para que las posiciones sean relativas al contenedor
+            noBtn.style.left = `${newX}px`;
+            noBtn.style.top = `${newY}px`;
+            noBtn.style.transform = 'translate(0, 0)'; // Resetear transform para usar left/top
+        }
+
+        function mostrarAceptacion() {
+            document.getElementById('si-btn').style.display = 'none';
+            document.getElementById('no-btn').style.display = 'none';
+            document.querySelector('h1').style.display = 'none'; // Ocultar la pregunta
+            document.getElementById('mensaje-aceptacion').style.display = 'block';
+
+            // Mostrar el corazón gigante
+            const corazon = document.getElementById('corazon-final');
+            corazon.style.display = 'block';
+            corazon.style.animation = 'none'; // Reiniciar animación si se hizo clic varias veces
+            void corazon.offsetWidth; // Truco para reiniciar el flujo CSS
+            corazon.style.animation = 'growHeart 1.5s forwards';
+
+            // Opcional: Puedes redirigir a otra página o hacer algo más aquí
+            // alert("¡Felicidades!");
+        }
+    </script>
+
+</body>
+</html>
